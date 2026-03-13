@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>33 Recettes Exclusives de Chocolat Dubaï | Délices qui Surprendront!</title>
+    <meta name="description" content="Découvrez les secrets du Chocolat Dubaï avec 33 recettes exclusives. Transformez votre pâtisserie avec ces délicieux desserts faciles à préparer!">
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="33 Recettes Exclusives de Chocolat Dubaï">
+    <meta property="og:description" content="Découvrez 33 recettes irrésistibles de Chocolat Dubaï et surprenez tout le monde avec vos desserts.">
+    <meta property="og:image" content="Imagenes/ebook principal 1.png">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #7B3F00;        /* Rich Chocolate Brown */
+            --primary-hover: #5c3000;  /* Darker Brown */
+            --secondary: #D4AF37;      /* Gold */
+            --dark: #4a2c12;          /* Dark Brown */
+            --light: #fff9f0;         /* Light Beige */
+            --white: #ffffff;
+            --danger: #dc3545;        /* For countdown */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('Imagenes/Portada principal.png') no-repeat center center/cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding: 80px 0;
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1.3;
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        /* Countdown */
+        .countdown-bar {
+            background: linear-gradient(135deg, #7B3F00, #5c3000);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .countdown-timer {
+            font-weight: 700;
+            color: #4caf50;
+            font-size: 1.8rem;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: white !important;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 10px 5px;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #218838, #1e7e34);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 10px rgba(40, 167, 69, 0.4);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto 0;
+        }
+        
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .feature {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--light);
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .testimonial:before {
+            content: '"';
+            font-family: Georgia, serif;
+            font-size: 5rem;
+            color: var(--secondary);
+            position: absolute;
+            left: 20px;
+            top: 10px;
+            line-height: 1;
+            opacity: 0.2;
+        }
+        
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        /* Price Box */
+        .price-box {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .price {
+            font-size: 3.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin: 20px 0;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            opacity: 0.7;
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        /* Bonuses */
+        .bonus {
+            background: #f8f9fa;
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        /* Guarantee */
+        .guarantee {
+            background: #f0f8ff;
+            border: 2px dashed #4a90e2;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 0 0 0;
+        }
+        
+        .faq-answer.show {
+            max-height: 500px;
+            padding: 10px 0;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            color: #333;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            z-index: 1001;
+            max-width: 300px;
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: all 0.4s ease;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .notification-close {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            color: #999;
+        }
+        
+        .notification-close:hover {
+            color: #333;
+        }
+        
+        /* Social Proof */
+        .social-proof {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 10px 0 0;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header p {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .price-box {
+                padding: 20px;
+            }
+            
+            .price {
+                font-size: 2.5rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .notification {
+                left: 10px;
+                right: 10px;
+                max-width: none;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Countdown Bar -->
+    <div class="countdown-bar">
+        <div class="container">
+            <p style="margin: 0; font-size: 1.5rem; font-weight: 600; color: white;">
+                OFFRE LIMITÉE DANS LE TEMPS ! TERMINE DANS : 
+                <span id="countdown" class="countdown-timer">23:59:59</span>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Header / Hero Section -->
+    <header class="header">
+        <div class="header-content">
+            <h1>33 Recettes Exclusives de Chocolat Dubaï</h1>
+            <p>Découvrez les secrets pour créer des desserts impressionnants qui laisseront tout le monde bouche bée</p>
+            <img src="Imagenes/ebook principal 1.png" alt="33 Recettes de Chocolat Dubaï" style="max-width: 100%; border-radius: 10px; margin: 20px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            
+            <div style="margin: 40px 0;">
+                <a href="#bonuses" class="btn" id="main-cta" style="padding: 18px 50px; font-size: 1.3rem; margin: 20px 0; display: inline-block;">
+                    <i class="fas fa-gift" style="margin-right: 10px;"></i> ACCÉDEZ MAINTENANT
+                </a>
+                
+                <!-- Social Proof -->
+                <div class="social-proof">
+                    🔥 Plus de 1 200 personnes utilisent déjà ces recettes
+                </div>
+                <p style="font-size: 1rem; margin: 20px 0 0; color: rgba(255,255,255,0.9);">
+                    <i class="fas fa-lock" style="margin-right: 5px;"></i> Paiement 100% sécurisé
+                    <br>
+                    <i class="fas fa-shield-alt" style="margin: 10px 5px 0 0;"></i> Garantie de satisfaction de 7 jours
+                </p>
+                
+            </div>
+            
+            <!-- Benefits with Icons -->
+            <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; margin: 40px 0;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px;">
+                    <div style="display: flex; align-items: flex-start; gap: 15px;">
+                        <div style="background: var(--secondary); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-star" style="color: #fff; font-size: 1.2rem;"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0 0 8px; color: var(--secondary); font-weight: 600; font-size: 1.1rem;">Ingrédients Faciles à Trouver</h3>
+                            <p style="margin: 0; color: #fff; line-height: 1.5; font-size: 0.95rem;">Tous les ingrédients sont disponibles dans vos supermarchés locaux</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: flex-start; gap: 15px;">
+                        <div style="background: var(--secondary); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-clock" style="color: #fff; font-size: 1.2rem;"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0 0 8px; color: var(--secondary); font-weight: 600; font-size: 1.1rem;">Préparation Rapide</h3>
+                            <p style="margin: 0; color: #fff; line-height: 1.5; font-size: 0.95rem;">Recettes prêtes en moins de 30 minutes chacune</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: flex-start; gap: 15px;">
+                        <div style="background: var(--secondary); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-utensils" style="color: #fff; font-size: 1.2rem;"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0 0 8px; color: var(--secondary); font-weight: 600; font-size: 1.1rem;">Goût Incomparable</h3>
+                            <p style="margin: 0; color: #fff; line-height: 1.5; font-size: 0.95rem;">L'équilibre parfait entre le chocolat et les autres saveurs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+                        
+            <!-- Bonuses Section -->
+            <section class="section" id="bonuses">
+                <div class="container">
+                    <h2 class="section-title" style="color: #28a745; text-transform: uppercase;">BONUS DE CADEAU INCLUS</h2>
+                    <p class="text-center" style="max-width: 700px; margin: 0 auto 50px; font-size: 1.1rem;">
+                        En achetant aujourd'hui, vous recevez ces bonus incroyables complètement <strong style="color: #28a745;">GRATUITS</strong>:
+                    </p>
+                   
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px; align-items: center;">
+                        <!-- Bono 1 -->
+                        <div class="book-3d" style="margin: 0 auto; max-width: 300px;">
+                            <div style="position: relative; width: 100%; height: 400px; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                                <img src="Imagenes/Bono 1.png" alt="Bonus 1: Conservation du Chocolat" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="padding: 10px 20px 20px; text-align: center;">
+                                <h3 style="margin: 20px 0 10px; color: #D4AF37; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Bonus #1: Conservation du Chocolat</h3>
+                                <p style="margin: 0 0 10px; color: #E6C05A; line-height: 1.5; font-weight: 500;">Apprenez les techniques professionnelles pour garder vos créations fraîches plus longtemps.</p>
+                                <p style="margin: 0; font-size: 1.3rem; font-weight: 700; color: #28a745;">
+                                    <span style="text-decoration: line-through; opacity: 0.6; font-size: 1rem; margin-right: 10px;">$19.99</span>
+                                    GRATUIT !
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Bono 2 -->
+                        <div class="book-3d" style="margin: 0 auto; max-width: 300px;">
+                            <div style="position: relative; width: 100%; height: 400px; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                                <img src="Imagenes/Bono 2.png" alt="Bonus 2: Desserts Sans Four" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="padding: 10px 20px 20px; text-align: center;">
+                                <h3 style="margin: 20px 0 10px; color: #D4AF37; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Bonus #2: Desserts Sans Four</h3>
+                                <p style="margin: 0 0 10px; color: #E6C05A; line-height: 1.5; font-weight: 500;">15 recettes supplémentaires qui ne nécessitent pas de four, parfaites pour toute occasion.</p>
+                                <p style="margin: 0; font-size: 1.3rem; font-weight: 700; color: #28a745;">
+                                    <span style="text-decoration: line-through; opacity: 0.6; font-size: 1rem; margin-right: 10px;">$24.99</span>
+                                    GRATUIT !
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Testimonials -->
+            <section class="section testimonials">
+                <div class="container">
+                    <h2 class="section-title" style="color: #000000;">Ce Que Disent Nos Clients</h2>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px;">
+                        <!-- Testimonial 1 - Facebook Messenger Style -->
+                        <div style="background: #3b5998; border-radius: 15px; padding: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <!-- Chat Header -->
+                            <div style="display: flex; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="María G." style="width: 45px; height: 45px; border-radius: 50%; margin-right: 12px; border: 2px solid #fff;">
+                                <div style="flex: 1;">
+                                    <div style="color: #fff; font-weight: 600; font-size: 14px;">Marie Garcia</div>
+                                    <div style="color: #b0b0b0; font-size: 12px;">Mère au foyer • il y a 2 jours</div>
+                                </div>
+                                <div style="color: #4caf50; font-size: 10px;">● En ligne</div>
+                            </div>
+                            
+                            <!-- Chat Message -->
+                            <div style="background: #e4e6eb; color: #1c1e21; border-radius: 18px; border-top-left-radius: 4px; padding: 12px 16px; margin-bottom: 12px; position: relative;">
+                                <p style="margin: 0; font-size: 14px; line-height: 1.4;">
+                                    "Les recettes sont incroyablement faciles à suivre et les résultats sont spectaculaires. Ma famille ne peut pas croire que j'ai fait ces desserts moi-même. Ça valait chaque centime!"
+                                </p>
+                                <div style="font-size: 11px; color: #65676b; margin-top: 5px;">✓✓ Lu</div>
+                            </div>
+                            
+                            <!-- Facebook Reactions -->
+                            <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                <span style="background: #1877f2; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">👍 23</span>
+                                <span style="background: #f02849; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">❤️ 15</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 - Facebook Messenger Style -->
+                        <div style="background: #3b5998; border-radius: 15px; padding: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <!-- Chat Header -->
+                            <div style="display: flex; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Carlos M." style="width: 45px; height: 45px; border-radius: 50%; margin-right: 12px; border: 2px solid #fff;">
+                                <div style="flex: 1;">
+                                    <div style="color: #fff; font-weight: 600; font-size: 14px;">Carlos Martinez</div>
+                                    <div style="color: #b0b0b0; font-size: 12px;">Entrepreneur • il y a 1 semaine</div>
+                                </div>
+                                <div style="color: #65676b; font-size: 10px;">● Absent</div>
+                            </div>
+                            
+                            <!-- Chat Message -->
+                            <div style="background: #e4e6eb; color: #1c1e21; border-radius: 18px; border-top-left-radius: 4px; padding: 12px 16px; margin-bottom: 12px; position: relative;">
+                                <p style="margin: 0; font-size: 14px; line-height: 1.4;">
+                                    "J'ai commencé mon entreprise de desserts avec ces recettes et en seulement 2 mois j'ai déjà récupéré mon investissement. Les clients ne peuvent pas croire que ce soit fait maison. Merci!"
+                                </p>
+                                <div style="font-size: 11px; color: #65676b; margin-top: 5px;">✓✓ Lu</div>
+                            </div>
+                            
+                            <!-- Facebook Reactions -->
+                            <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                <span style="background: #1877f2; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">👍 45</span>
+                                <span style="background: #f02849; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">❤️ 28</span>
+                                <span style="background: #f7b125; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">😮 12</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 - Facebook Messenger Style -->
+                        <div style="background: #3b5998; border-radius: 15px; padding: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <!-- Chat Header -->
+                            <div style="display: flex; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Ana L." style="width: 45px; height: 45px; border-radius: 50%; margin-right: 12px; border: 2px solid #fff;">
+                                <div style="flex: 1;">
+                                    <div style="color: #fff; font-weight: 600; font-size: 14px;">Ana Lopez</div>
+                                    <div style="color: #b0b0b0; font-size: 12px;">Pâtissière • il y a 3 jours</div>
+                                </div>
+                                <div style="color: #4caf50; font-size: 10px;">● En ligne</div>
+                            </div>
+                            
+                            <!-- Chat Message -->
+                            <div style="background: #e4e6eb; color: #1c1e21; border-radius: 18px; border-top-left-radius: 4px; padding: 12px 16px; margin-bottom: 12px; position: relative;">
+                                <p style="margin: 0; font-size: 14px; line-height: 1.4;">
+                                    "En tant que professionnelle de la pâtisserie, j'ai été surprise par la qualité de ces recettes. Mes clients sont ravis des nouvelles saveurs. Recommandé à 100%!"
+                                </p>
+                                <div style="font-size: 11px; color: #65676b; margin-top: 5px;">✓✓ Lu</div>
+                            </div>
+                            
+                            <!-- Facebook Reactions -->
+                            <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                <span style="background: #1877f2; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">👍 67</span>
+                                <span style="background: #f02849; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">❤️ 34</span>
+                                <span style="background: #1877f2; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">😍 18</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Final CTA -->
+            <section class="section" style="background: linear-gradient(135deg, #5c3000, #3d2000); color: white;">
+                <div class="container">
+                    <div class="price-box" style="background: #2a2a2a; border-radius: 10px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.3);">
+                        <h2 class="section-title" style="color: #fff; text-align: center; margin-bottom: 30px; font-size: 2rem;">Résumé de Votre Achat</h2>
+                        
+                        <div style="text-align: left; max-width: 500px; margin: 0 auto 30px; color: #f0f0f0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; padding: 15px 0; border-bottom: 1px solid #444; align-items: center;">
+                                <span style="font-size: 1.1rem;">33 Recettes de Chocolat Dubaï</span>
+                                <span style="font-weight: 700; font-size: 1.2rem; color: #fff;">$9.99</span>
+                            </div>
+                            
+                            <div style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 15px; margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <div>
+                                        <div style="font-weight: 500;">Bonus #1: Conservation du Chocolat</div>
+                                        <div style="font-size: 0.9rem; color: #aaa; margin-top: 5px;">
+                                            <s>Valeur: $19.99</s> <span style="color: #4CAF50; font-weight: 600;">GRATUIT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 15px; margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div>
+                                        <div style="font-weight: 500;">Bonus #2: Desserts Sans Four</div>
+                                        <div style="font-size: 0.9rem; color: #aaa; margin-top: 5px;">
+                                            <s>Valeur: $24.99</s> <span style="color: #4CAF50; font-weight: 600;">GRATUIT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.3); padding: 15px; border-radius: 8px; margin: 25px 0 20px; text-align: center;">
+                                <div style="font-weight: 700; color: #4CAF50; font-size: 1.1rem;">VOUS ÉCONOMISEZ $44.98 EN BONUS!</div>
+                                <div style="font-size: 0.95rem; color: #bbb; margin-top: 5px;">Valeur totale des bonus inclus</div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; margin-top: 25px; padding-top: 20px; border-top: 1px solid #444; align-items: center;">
+                                <span style="font-size: 1.6rem; font-weight: 700; color: #fff;">Total à payer:</span>
+                                <span style="font-size: 2.2rem; font-weight: 800; color: #4CAF50;">$9.99 <span style="font-size: 1.4rem;">USD</span></span>
+                            </div>
+                        </div>
+                        
+                        <a href="https://pay.hotmart.com/K104881454F?off=45dmk4hw&checkoutMode=10" class="btn" style="background: linear-gradient(135deg, #28a745, #218838); color: #fff !important; font-weight: 700; font-size: 1.2rem; padding: 15px 40px; margin: 20px 0; display: inline-block;" onclick="fbq('track', 'InitiateCheckout'); return true;">
+                            JE VEUX MON ACCÈS IMMÉDIAT
+                        </a>
+                        
+                        <div class="guarantee">
+                            <h3 style="margin: 0 0 10px 0; color: #1e7e34;">
+                                <i class="fas fa-shield-alt" style="margin-right: 10px;"></i>
+                                Garantie de Satisfaction
+                            </h3>
+                            <p style="margin: 0; color: #666;">
+                                Si pour quelque raison que ce soit vous n'êtes pas satisfait, nous vous remboursons votre argent dans un délai de 7 jours. Sans questions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- FAQ -->
+            <section class="section" style="background: #f8f9fa; padding: 60px 0;">
+                <div class="container">
+                    <h2 class="section-title" style="text-align: center; color: #333; margin-bottom: 40px; font-size: 2.2rem; position: relative; display: inline-block; left: 50%; transform: translateX(-50%);">
+                        Questions Fréquentes
+                        <span style="display: block; width: 80px; height: 4px; background: #D4AF37; margin: 15px auto 0; border-radius: 2px;"></span>
+                    </h2>
+                    
+                    <div class="faq-container" style="max-width: 900px; margin: 0 auto;">
+                        <div class="faq-item" style="background: #fff; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); margin-bottom: 15px; overflow: hidden;">
+                            <div class="faq-question" style="padding: 20px 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease;">
+                                <span style="font-size: 1.1rem; font-weight: 600; color: #2c3e50; margin-right: 15px;">Comment recevoir l'ebook après l'achat?</span>
+                                <i class="fas fa-plus" style="color: #D4AF37; font-size: 1.1rem; transition: transform 0.3s ease;"></i>
+                            </div>
+                            <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #f8f9fa;">
+                                <div style="padding: 0 25px 25px; color: #555; line-height: 1.6;">
+                                    <p>Immédiatement après avoir complété votre achat, vous recevrez un email avec les instructions pour accéder à votre espace membre. Aucun téléchargement nécessaire, vous pourrez accéder à tout le contenu en ligne depuis n'importe quel appareil.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item" style="background: #fff; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); margin-bottom: 15px; overflow: hidden;">
+                            <div class="faq-question" style="padding: 20px 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease;">
+                                <span style="font-size: 1.1rem; font-weight: 600; color: #2c3e50; margin-right: 15px;">Quelles méthodes de paiement acceptez-vous?</span>
+                                <i class="fas fa-plus" style="color: #D4AF37; font-size: 1.1rem; transition: transform 0.3s ease;"></i>
+                            </div>
+                            <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #f8f9fa;">
+                                <div style="padding: 0 25px 25px; color: #555; line-height: 1.6;">
+                                    <p>Nous acceptons toutes les cartes de crédit et débit principales, PayPal et d'autres méthodes de paiement locales via la plateforme sécurisée de Hotmart.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item" style="background: #fff; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); margin-bottom: 15px; overflow: hidden;">
+                            <div class="faq-question" style="padding: 20px 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease;">
+                                <span style="font-size: 1.1rem; font-weight: 600; color: #2c3e50; margin-right: 15px;">Offrez-vous une garantie de remboursement?</span>
+                                <i class="fas fa-plus" style="color: #D4AF37; font-size: 1.1rem; transition: transform 0.3s ease;"></i>
+                            </div>
+                            <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #f8f9fa;">
+                                <div style="padding: 0 25px 25px; color: #555; line-height: 1.6;">
+                                    <p>Oui, nous offrons une garantie de satisfaction de 7 jours. Si pour quelque raison que ce soit vous n'êtes pas satisfait de votre achat, envoyez-nous simplement un email et nous vous rembourserons votre argent sans poser de questions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item" style="background: #fff; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); margin-bottom: 15px; overflow: hidden;">
+                            <div class="faq-question" style="padding: 20px 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease;">
+                                <span style="font-size: 1.1rem; font-weight: 600; color: #2c3e50; margin-right: 15px;">Ai-je besoin d'expérience préalable en pâtisserie?</span>
+                                <i class="fas fa-plus" style="color: #D4AF37; font-size: 1.1rem; transition: transform 0.3s ease;"></i>
+                            </div>
+                            <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #f8f9fa;">
+                                <div style="padding: 0 25px 25px; color: #555; line-height: 1.6;">
+                                    <p>Absolument! Nos recettes sont conçues pour tous les niveaux, des débutants aux pâtissiers expérimentés. Nous incluons des instructions détaillées et des conseils pour assurer votre succès.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item" style="background: #fff; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); margin-bottom: 15px; overflow: hidden;">
+                            <div class="faq-question" style="padding: 20px 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease;">
+                                <span style="font-size: 1.1rem; font-weight: 600; color: #2c3e50; margin-right: 15px;">Puis-je utiliser ces recettes pour mon entreprise?</span>
+                                <i class="fas fa-plus" style="color: #D4AF37; font-size: 1.1rem; transition: transform 0.3s ease;"></i>
+                            </div>
+                            <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #f8f9fa;">
+                                <div style="padding: 0 25px 25px; color: #555; line-height: 1.6;">
+                                    <p>Absolument! Plusieurs de nos étudiants ont commencé des entreprises de pâtisserie réussies en utilisant ces recettes. Nous incluons même des conseils sur la façon de présenter et vendre vos créations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Final CTA -->
+            <section class="section" style="background-color: #f8f9fa;">
+                <div class="container" style="text-align: center;">
+                    <h2 style="margin: 0 0 20px 0; font-size: 2rem; color: var(--primary);">Prêt à Transformer Votre Pâtisserie?</h2>
+                    
+                    <!-- Ebook Principal 2 Image -->
+                    <div style="text-align: center; margin: 0 auto 20px; max-width: 80%;">
+                        <img src="Imagenes/ebook principal 2.png" alt="Ebook Principal 2" loading="lazy" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                    </div>
+                    
+                    <p style="font-size: 1.2rem; margin: 0 auto 30px; max-width: 700px; color: #666;">
+                        Ne manquez pas cette opportunité d'accéder à ces recettes exclusives pour seulement $9.99. Rappelez-vous que cela inclut également deux bonus GRATIS pour une durée limitée.
+                    </p>
+                    
+                    <a href="https://pay.hotmart.com/K104881454F?off=45dmk4hw&checkoutMode=10" class="btn" style="font-size: 1.2rem; padding: 15px 50px; margin: 10px 0 30px; display: inline-block;" onclick="fbq('track', 'InitiateCheckout'); return true;">
+                        JE VEUX ACCÉDER MAINTENANT
+                    </a>
+                    
+                    <p style="font-size: 0.9rem; color: #999; margin: 20px 0 0;">
+                        Paiement 100% sécurisé | Accès immédiat | Garantie de 7 jours
+                    </p>
+                </div>
+            </section>
+        </div>
+    </header>
+    
+    <!-- Footer -->
+    <footer style="background-color: #2c2c2c; color: #fff; padding: 30px 0; text-align: center;">
+        <div class="container">
+            <p style="margin: 0 0 10px; font-size: 0.9rem;">© 2025 Chocolat Dubaï - Tous droits réservés</p>
+            <div style="margin: 15px 0;">
+                <a href="#" style="color: #fff; margin: 0 10px; text-decoration: none; font-size: 0.9rem;">Termes et Conditions</a>
+                <span style="opacity: 0.5;">|</span>
+                <a href="#" style="color: #fff; margin: 0 10px; text-decoration: none; font-size: 0.9rem;">Politique de Confidentialité</a>
+                <span style="opacity: 0.5;">|</span>
+                <a href="#" style="color: #fff; margin: 0 10px; text-decoration: none; font-size: 0.9rem;">Contact</a>
+            </div>
+            <p style="font-size: 0.8rem; opacity: 0.7; margin: 20px 0 0; max-width: 800px; margin: 0 auto; line-height: 1.5;">
+                Ce site n'est pas affilié à Facebook ni à Facebook Inc. Une fois que vous quittez Facebook, il n'est pas sous leur politique de confidentialité ou leurs termes de service.<br>
+                Les résultats peuvent varier selon l'effort et le dévouement de chaque personne.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4056075384658960');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4056075384658960&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    
+    <!-- Notification -->
+    <div id="notification" class="notification" style="display: none;">
+        <span class="notification-close">&times;</span>
+        <p>Marie du Mexique vient d'accéder au livre de recettes!</p>
+    </div>
+    
+    <script>
+        // Countdown Timer - Improved
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+            
+            const diff = endOfDay - now;
+            
+            if (diff <= 0) {
+                // Reset to next day
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                tomorrow.setHours(23, 59, 59, 999);
+                const newDiff = tomorrow - now;
+                
+                const hours = Math.floor((newDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((newDiff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((newDiff % (1000 * 60)) / 1000);
+                
+                document.getElementById('countdown').textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            } else {
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('countdown').textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // FAQ Toggle - Improved with smooth animation
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                const isOpen = answer.classList.contains('show');
+                
+                // Close all other answers
+                document.querySelectorAll('.faq-answer').forEach(item => {
+                    item.classList.remove('show');
+                    item.style.maxHeight = '0';
+                });
+                
+                document.querySelectorAll('.faq-question i').forEach(itemIcon => {
+                    itemIcon.classList.remove('fa-minus');
+                    itemIcon.classList.add('fa-plus');
+                });
+                
+                // Toggle current answer
+                if (!isOpen) {
+                    answer.classList.add('show');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                }
+            });
+        });
+        
+        // Show random notification - Improved timing
+        function showNotification() {
+            const notifications = [
+                'Marie du Mexique vient d\'accéder au livre de recettes',
+                'Carlos du Chili vient d\'acheter',
+                'Ana du Pérou profite de ces recettes',
+                'Juan d\'Argentine prépare ses premiers desserts',
+                'Sofia de Colombie recommande ces recettes',
+                'Pedro d\'Espagne vient d\'obtenir l\'accès',
+                'Laura de Bolivie transforme sa pâtisserie',
+                'Diego d\'Uruguay a déjà vendu ses premiers desserts'
+            ];
+            
+            const randomNotification = notifications[Math.floor(Math.random() * notifications.length)];
+            const notification = document.getElementById('notification');
+            const notificationText = notification.querySelector('p');
+            
+            notificationText.textContent = randomNotification + '!';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Show notification every 8-12 seconds
+        setInterval(showNotification, Math.floor(Math.random() * 4000) + 8000);
+        
+        // Close notification
+        document.querySelector('.notification-close').addEventListener('click', function() {
+            this.parentElement.classList.remove('show');
+        });
+        
+        // Initial notification after 5 seconds
+        setTimeout(showNotification, 5000);
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Mobile optimization
+        if (window.innerWidth <= 768) {
+            // Adjust text sizes for mobile
+            const headerH1 = document.querySelector('.header h1');
+            if (headerH1) {
+                headerH1.style.fontSize = '2rem';
+            }
+            
+            const headerP = document.querySelector('.header p');
+            if (headerP) {
+                headerP.style.fontSize = '1rem';
+            }
+        }
+        
+        // Add loading optimization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Preload critical images
+            const criticalImages = [
+                'Imagenes/ebook principal 1.png',
+                'Imagenes/Portada principal.png'
+            ];
+            
+            criticalImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+        });
+    </script>
+</body>
+</html>
